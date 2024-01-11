@@ -120,4 +120,51 @@ class users_task {
    integer id
 }
 ```
+### Diagram zoom in - relations between users
+
+```mermaid
+classDiagram
+    direction BT
+    users_point  -->  users_caregiver : assigner_id-id
+    users_point  -->  users_student : assignee_id-id
+    users_prize  -->  users_student : student_id-id
+    users_role  -->  users_caregiver : caregiver_id-id
+    users_role  -->  users_student : student_id-id
+     users_task  -->  users_student : student_id-id
+
+class users_caregiver {
+   integer user_id
+   integer id
+}
+class users_point {
+   integer value
+   timestamp with time zone assignment_date
+   integer assignee_id
+   integer assigner_id
+   integer id
+}
+class users_prize {
+   varchar(100) name
+   integer value
+   integer student_id
+   integer id
+}
+class users_role {
+   varchar(30) role_name
+   integer caregiver_id
+   integer student_id
+   integer id
+}
+class users_student {
+   integer total_points
+   integer user_id
+   integer id
+}
+class users_task {
+   varchar(100) name
+   integer value
+   integer student_id
+   integer id
+}
+```
 
