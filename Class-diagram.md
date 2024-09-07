@@ -1,4 +1,54 @@
+### Diagram zoom in - relations between users
+
+```mermaid
+classDiagram
+    direction BT
+    student_points  --> caregivers : assigner_id-id
+    student_points  -->  students : assignee_id-id
+    student_prizes  -->  students : student_id-id
+    roles  -->  caregivers : caregiver_id-id
+    roles  -->  students : student_id-id
+    student_tasks  -->  students : student_id-id
+
+class caregivers {
+   integer user_id
+   integer id
+}
+class student_points {
+   integer value
+   timestamp with time zone assignment_date
+   integer assignee_id
+   integer assigner_id
+   integer id
+}
+class student_prizes {
+   varchar(100) name
+   integer value
+   integer student_id
+   integer id
+}
+class roles {
+   varchar(30) role_name
+   integer caregiver_id
+   integer student_id
+   integer id
+}
+class students {
+   integer total_points
+   integer user_id
+   integer id
+}
+class student_tasks {
+   varchar(100) name
+   integer value
+   integer student_id
+   integer id
+}
+```
 ### Class diagram
+![zeton_django](https://github.com/user-attachments/assets/a2ade31e-02d1-4e8f-8dab-9d809d82e4c4)
+
+### Old Class diagram (deprecated)
 ```mermaid
 classDiagram
     direction BT
@@ -120,53 +170,3 @@ class users_task {
    integer id
 }
 ```
-### Diagram zoom in - relations between users
-
-```mermaid
-classDiagram
-    direction BT
-    users_point  -->  users_caregiver : assigner_id-id
-    users_point  -->  users_student : assignee_id-id
-    users_prize  -->  users_student : student_id-id
-    users_role  -->  users_caregiver : caregiver_id-id
-    users_role  -->  users_student : student_id-id
-     users_task  -->  users_student : student_id-id
-
-class users_caregiver {
-   integer user_id
-   integer id
-}
-class users_point {
-   integer value
-   timestamp with time zone assignment_date
-   integer assignee_id
-   integer assigner_id
-   integer id
-}
-class users_prize {
-   varchar(100) name
-   integer value
-   integer student_id
-   integer id
-}
-class users_role {
-   varchar(30) role_name
-   integer caregiver_id
-   integer student_id
-   integer id
-}
-class users_student {
-   integer total_points
-   integer user_id
-   integer id
-}
-class users_task {
-   varchar(100) name
-   integer value
-   integer student_id
-   integer id
-}
-```
-### Updated view
-![zeton_django](https://github.com/user-attachments/assets/a2ade31e-02d1-4e8f-8dab-9d809d82e4c4)
-
