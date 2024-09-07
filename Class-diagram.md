@@ -167,4 +167,6 @@ class users_task {
    integer id
 }
 ```
+### Updated view
+![zeton_django](https://github.com/user-attachments/assets/a2ade31e-02d1-4e8f-8dab-9d809d82e4c4)
 
